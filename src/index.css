@@ -1,0 +1,280 @@
+@import url("https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;500;700&family=Patrick+Hand&family=Permanent+Marker&display=swap");
+
+@font-face {
+  font-family: "KuaiKan";
+  src: url("/fonts/kuaikan.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --comic-black: #000000;
+  --comic-white: #ffffff;
+  --comic-gray-100: #f5f5f5;
+  --comic-gray-200: #e5e5e5;
+  --comic-gray-400: #a3a3a3;
+  --comic-gray-600: #525252;
+  --comic-gray-800: #262626;
+}
+
+@layer base {
+  * {
+    @apply border-comic-black;
+  }
+
+  body {
+    @apply bg-comic-gray-100 text-comic-gray-800 font-sans antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e5e5e5' fill-opacity='0.4'%3E%3Cpath d='M0 0h100v100H0z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 20px 20px;
+    font-family: "KuaiKan", "Microsoft YaHei", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-marker tracking-tight;
+    font-family: "KuaiKan", "Microsoft YaHei", sans-serif;
+  }
+
+  a {
+    @apply text-comic-gray-800 hover:text-comic-black transition-colors;
+  }
+}
+
+@layer components {
+  .btn-comic {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 
+           font-medium rounded-comic
+           border-3 border-comic-black
+           shadow-sketch hover:shadow-sketch-lg
+           transition-all duration-200
+           hover:-translate-y-0.5 hover:-translate-x-0.5
+           active:translate-y-0 active:translate-x-0;
+    font-family: "KuaiKan", "Microsoft YaHei", sans-serif;
+  }
+
+  .btn-comic-primary {
+    @apply btn-comic bg-comic-white text-comic-black;
+    @apply hover:bg-comic-gray-800 hover:text-comic-white;
+  }
+
+  .btn-comic-secondary {
+    @apply btn-comic bg-comic-gray-200 text-comic-black;
+    @apply hover:bg-comic-gray-400;
+  }
+
+  .btn-comic-danger {
+    @apply btn-comic bg-comic-white text-comic-black;
+    @apply hover:bg-comic-gray-800 hover:text-comic-white;
+  }
+
+  .card-comic {
+    @apply bg-comic-white rounded-comic border-3 border-comic-black
+           shadow-sketch p-4 md:p-6;
+  }
+
+  .input-comic {
+    @apply w-full px-3 py-2 rounded-comic border-3 border-comic-black
+           bg-comic-white text-comic-gray-800
+           focus:outline-none focus:ring-2 focus:ring-comic-gray-400 focus:ring-offset-1
+           placeholder:text-comic-gray-400;
+    font-family: "Microsoft YaHei", sans-serif;
+  }
+
+  .badge-comic {
+    @apply inline-flex items-center px-2 py-0.5 rounded-comic
+           border-2 border-comic-black text-sm font-medium;
+    font-family: "KuaiKan", "Microsoft YaHei", sans-serif;
+  }
+
+  .badge-comic-primary {
+    @apply badge-comic bg-comic-white text-comic-gray-800;
+  }
+
+  .badge-comic-muted {
+    @apply badge-comic bg-comic-gray-200 text-comic-gray-600;
+  }
+
+  .sketch-border {
+    border-style: dashed;
+    border-width: 2px;
+    border-color: var(--comic-black);
+  }
+
+  .comic-bubble {
+    @apply relative bg-comic-white rounded-comic border-3 border-comic-black p-4;
+    clip-path: polygon(
+      0% 0%,
+      95% 0%,
+      100% 15%,
+      100% 100%,
+      85% 100%,
+      75% 90%,
+      65% 100%,
+      0% 100%
+    );
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-marker text-comic-black mb-4;
+    text-shadow: 2px 2px 0px var(--comic-gray-200);
+  }
+
+  .handwritten-underline {
+    @apply relative inline-block;
+  }
+
+  .handwritten-underline::after {
+    content: "";
+    @apply absolute bottom-0 left-0 w-full h-2 bg-comic-gray-300 -rotate-1 -z-10;
+  }
+
+  .question-text {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+
+  .answer-text {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-stroke-2 {
+    -webkit-text-stroke: 2px var(--comic-black);
+    paint-order: stroke fill;
+  }
+
+  .paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e5e5e5' fill-opacity='0.4'%3E%3Cpath d='M0 0h100v100H0z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+@layer base {
+  * {
+    @apply border-comic-black;
+  }
+
+  body {
+    @apply bg-comic-gray-100 text-comic-gray-800 font-comic antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e5e5e5' fill-opacity='0.4'%3E%3Cpath d='M0 0h100v100H0z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 20px 20px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-marker tracking-tight;
+  }
+
+  a {
+    @apply text-comic-gray-800 hover:text-comic-black transition-colors;
+  }
+}
+
+@layer components {
+  .btn-comic {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 
+           font-comic font-medium rounded-comic
+           border-3 border-comic-black
+           shadow-sketch hover:shadow-sketch-lg
+           transition-all duration-200
+           hover:-translate-y-0.5 hover:-translate-x-0.5
+           active:translate-y-0 active:translate-x-0;
+  }
+
+  .btn-comic-primary {
+    @apply btn-comic bg-comic-white text-comic-black;
+    @apply hover:bg-comic-gray-800 hover:text-comic-white;
+  }
+
+  .btn-comic-secondary {
+    @apply btn-comic bg-comic-gray-200 text-comic-black;
+    @apply hover:bg-comic-gray-400;
+  }
+
+  .btn-comic-danger {
+    @apply btn-comic bg-comic-white text-comic-black;
+    @apply hover:bg-comic-gray-800 hover:text-comic-white;
+  }
+
+  .card-comic {
+    @apply bg-comic-white rounded-comic border-3 border-comic-black
+           shadow-sketch p-4 md:p-6;
+  }
+
+  .input-comic {
+    @apply w-full px-3 py-2 rounded-comic border-3 border-comic-black
+           bg-comic-white font-comic text-comic-gray-800
+           focus:outline-none focus:ring-2 focus:ring-comic-gray-400 focus:ring-offset-1
+           placeholder:text-comic-gray-400;
+  }
+
+  .badge-comic {
+    @apply inline-flex items-center px-2 py-0.5 rounded-comic
+           border-2 border-comic-black font-comic text-sm font-medium;
+  }
+
+  .badge-comic-primary {
+    @apply badge-comic bg-comic-white text-comic-black;
+  }
+
+  .badge-comic-muted {
+    @apply badge-comic bg-comic-gray-200 text-comic-gray-600;
+  }
+
+  .sketch-border {
+    border-style: dashed;
+    border-width: 2px;
+    border-color: var(--comic-black);
+  }
+
+  .comic-bubble {
+    @apply relative bg-comic-white rounded-comic border-3 border-comic-black p-4;
+    clip-path: polygon(
+      0% 0%,
+      95% 0%,
+      100% 15%,
+      100% 100%,
+      85% 100%,
+      75% 90%,
+      65% 100%,
+      0% 100%
+    );
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-marker text-comic-black mb-4;
+    text-shadow: 2px 2px 0px var(--comic-gray-200);
+  }
+
+  .handwritten-underline {
+    @apply relative inline-block;
+  }
+
+  .handwritten-underline::after {
+    content: "";
+    @apply absolute bottom-0 left-0 w-full h-2 bg-comic-gray-300 -rotate-1 -z-10;
+  }
+}
+
+@layer utilities {
+  .text-stroke-2 {
+    -webkit-text-stroke: 2px var(--comic-black);
+    paint-order: stroke fill;
+  }
+
+  .paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e5e5e5' fill-opacity='0.4'%3E%3Cpath d='M0 0h100v100H0z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}

@@ -1,0 +1,11 @@
+export { HomePage } from "./HomePage";
+export { LoginPage } from "./LoginPage";
+export { RegisterPage } from "./RegisterPage";
+export { DashboardPage } from "./DashboardPage";
+export { ExamCreatePage } from "./ExamCreatePage";
+export { ExamPage } from "./ExamPage";
+export { ExamResultPage } from "./ExamResultPage";
+export { HistoryPage } from "./HistoryPage";
+export { MistakesPage } from "./MistakesPage";
+export { FlashcardsPage } from "./FlashcardsPage";
+export { AdminQuestionsPage } from "./AdminQuestionsPage";
