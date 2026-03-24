@@ -75,6 +75,24 @@ export function ExamResultPage() {
       }
     };
     fetchResult();
+
+    const pollInterval = setInterval(async () => {
+      if (!id) return;
+      try {
+        const res = await axiosInstance.get(`/exam/${id}`);
+        const data = res.data;
+        if (data.status === "GRADED") {
+          setExam(data);
+          clearInterval(pollInterval);
+        } else {
+          setExam((prev) =>
+            prev ? { ...prev, totalScore: data.totalScore } : data,
+          );
+        }
+      } catch {}
+    }, 2000);
+
+    return () => clearInterval(pollInterval);
   }, [id]);
 
   if (loading) {
@@ -108,8 +126,20 @@ export function ExamResultPage() {
     );
   }
 
-  const totalScore = exam.result?.totalScore ?? 0;
+  const isGrading = exam.status !== "GRADED";
+  const objectiveQuestions = exam.questions.filter(
+    (q) => q.question.type !== "SHORT_ANSWER",
+  );
+  const subjectiveQuestions = exam.questions.filter(
+    (q) => q.question.type === "SHORT_ANSWER",
+  );
+  const objectiveMaxScore = objectiveQuestions.length * 10;
+  const objectiveScore = exam.answers
+    .filter((a) => a.gradedBy === "AUTO")
+    .reduce((sum, a) => sum + (a.score || 0), 0);
+  const correctCount = exam.answers.filter((a) => a.isCorrect === true).length;
   const maxScore = exam.questions.length * 10;
+  const totalScore = exam.totalScore ?? 0;
   const scorePercentage =
     maxScore > 0 ? Math.round((totalScore / maxScore) * 100) : 0;
 
@@ -129,17 +159,33 @@ export function ExamResultPage() {
 
       <Card className="p-6 mb-6">
         <div className="text-center py-4">
+          {isGrading && (
+            <div className="mb-3 text-sm text-comic-gray-500">
+              <span className="inline-block animate-pulse">
+                {subjectiveQuestions.length > 0 ? "AI 批改中..." : "加载中..."}
+              </span>
+            </div>
+          )}
           <div className="text-5xl font-marker text-comic-gray-800 mb-2">
             {totalScore}/{maxScore}
           </div>
-          <div className="text-comic-gray-600 mb-2">总分</div>
+          <div className="text-comic-gray-600 mb-1">总分</div>
+          <div className="text-comic-gray-500 text-sm mb-2">
+            客观题 {objectiveScore}/{objectiveMaxScore}
+            {isGrading && subjectiveQuestions.length > 0 && (
+              <span className="text-comic-gray-400"> + 主观题待 AI 批改</span>
+            )}
+          </div>
+          <div className="text-comic-gray-500 text-sm mb-3">
+            正确 {correctCount}/{exam.questions.length} 题
+          </div>
           <Badge variant={scorePercentage >= 60 ? "success" : "danger"}>
             {scorePercentage}% 正确率
           </Badge>
         </div>
       </Card>
 
-      {exam.result && (
+      {exam.result ? (
         <Card className="p-6 mb-6">
           <h2 className="text-lg font-marker mb-4">AI 分析</h2>
           <p className="text-comic-gray-700 mb-4">{exam.result.summary}</p>
@@ -162,7 +208,14 @@ export function ExamResultPage() {
             </div>
           </div>
         </Card>
-      )}
+      ) : isGrading ? (
+        <Card className="p-6 mb-6">
+          <div className="flex items-center gap-3">
+            <div className="w-5 h-5 border-2 border-comic-gray-300 border-t-comic-gray-800 rounded-full animate-spin" />
+            <span className="text-comic-gray-600">AI 正在分析答题情况...</span>
+          </div>
+        </Card>
+      ) : null}
 
       <Card className="p-6 mb-6">
         <h2 className="text-lg font-marker mb-4">答题详情</h2>
